@@ -58,6 +58,9 @@ footer a{text-decoration:none;font-weight:500;color:var(--navy)}
 .tag button{flex:none;font:500 16px Montserrat,sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .12s,background .2s}
 .tag button:active{transform:scale(.98)}
 @media (hover:hover) and (pointer:fine){.tag button:hover{background:var(--navy2)}}
+.avis{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 36px rgba(16,32,72,.12);padding:32px 22px;text-align:center}
+.avis-ic{width:60px;height:60px;margin:0 auto 14px;border-radius:999px;background:#fff6dc;display:flex;align-items:center;justify-content:center}
+.etoiles{display:flex;justify-content:center;gap:6px;margin-top:16px}
 .cache{display:none}
 .chargement{min-height:100svh;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px;padding:24px;text-align:center}
 </style>
@@ -88,9 +91,13 @@ footer a{text-decoration:none;font-weight:500;color:var(--navy)}
     <div class="expire cache" id="expire">Le lien de téléchargement a expiré. Écrivez-moi à <a href="mailto:contact.chtproduction@gmail.com">contact.chtproduction@gmail.com</a> ou au 06 10 74 29 39 et je vous renvoie vos fichiers.</div>
   </section>
   <section>
-    <h2>Vous avez aimé travailler avec moi ?</h2>
-    <p class="txt">Un avis Google m'aide énormément à me faire connaître. Ça prend une minute.</p>
-    <a class="btn plein" href="https://g.page/r/CTFbMfUYq9GREAE/review" target="_blank" rel="noopener">Laisser un avis Google</a>
+    <div class="avis">
+      <div class="avis-ic"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#F5B301"/></svg></div>
+      <h2>Vous avez aimé travailler avec moi ?</h2>
+      <p class="txt">Un avis Google m'aide énormément à me faire connaître. Ça prend une minute.</p>
+      <div class="etoiles" role="img" aria-label="5 étoiles"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#F5B301"/></svg><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#F5B301"/></svg><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#F5B301"/></svg><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#F5B301"/></svg><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#F5B301"/></svg></div>
+      <a class="btn plein" href="https://g.page/r/CTFbMfUYq9GREAE/review" target="_blank" rel="noopener">Laisser un avis Google</a>
+    </div>
   </section>
   <section>
     <h2>Vous publiez la vidéo ?</h2>
