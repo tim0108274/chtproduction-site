@@ -52,7 +52,9 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:8px 24px calc
 footer a{text-decoration:none;font-weight:500;color:var(--navy)}
 @media (min-width:900px){main{max-width:880px}}
 .tag{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tint);border-radius:16px;padding:14px 14px 14px 20px;margin-top:16px}
-.tag strong{font-size:18px}
+.tag strong{display:block;font-size:18px}
+.tag span{display:block;font-size:13px;color:var(--muted)}
+.tag+.tag{margin-top:10px}
 .tag button{flex:none;font:500 16px Montserrat,sans-serif;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .12s,background .2s}
 .tag button:active{transform:scale(.98)}
 @media (hover:hover) and (pointer:fine){.tag button:hover{background:var(--navy2)}}
@@ -94,8 +96,9 @@ footer a{text-decoration:none;font-weight:500;color:var(--navy)}
   </section>
   <section>
     <h2>Vous publiez la vidéo ?</h2>
-    <p class="txt">Pensez à m'identifier sur Instagram, Facebook ou TikTok. C'est ce qui permet à d'autres de me découvrir.</p>
-    <div class="tag"><strong>@cht.production</strong><button type="button" id="copier-tag">Copier</button></div>
+    <p class="txt">Pensez à m'identifier dans votre publication. C'est ce qui permet à d'autres de me découvrir.</p>
+    <div class="tag"><div><span>Instagram et TikTok</span><strong>@cht.production</strong></div><button type="button" data-copie="@cht.production">Copier</button></div>
+    <div class="tag"><div><span>Facebook et LinkedIn</span><strong>Timothé Chouet</strong></div><button type="button" data-copie="Timothé Chouet">Copier</button></div>
   </section>
   <section id="bloc-services">
     <div class="sur" style="color:var(--muted)">Ce que je propose aussi</div>
@@ -188,12 +191,11 @@ footer a{text-decoration:none;font-weight:500;color:var(--navy)}
         if (navigator.share) navigator.share({text: msg, url: site}).catch(e => { if (!e || e.name !== "AbortError") copier(); });
         else copier();
       });
-      const bt = $("copier-tag");
-      bt.addEventListener("click", () => {
+      document.querySelectorAll("[data-copie]").forEach(bt => bt.addEventListener("click", () => {
         const fini = x => { bt.textContent = x; setTimeout(() => { bt.textContent = "Copier"; }, 2500); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("@cht.production").then(() => fini("Copié"), () => fini("Copiez-le à la main"));
-        else fini("Copiez-le à la main");
-      });
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(bt.dataset.copie).then(() => fini("Copié"), () => fini("À copier à la main"));
+        else fini("À copier à la main");
+      }));
       $("etat").style.display = "none";
       $("page").style.display = "block";
     })
