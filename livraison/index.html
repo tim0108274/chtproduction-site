@@ -164,6 +164,7 @@ footer a{text-decoration:none;font-weight:500;color:var(--navy)}
       $("contenu-titre").textContent = titre || "Vos fichiers";
       $("contenu").textContent = contenu;
       const lu = lireDate(dateTxt), fin = lu && lu.d;
+      if (fin && lu.h) fin.setMinutes(fin.getMinutes() < 30 ? 0 : 30, 0, 0);
       const expire = fin && Date.now() > fin.getTime();
       if (fin && !expire) $("date").textContent = "Disponibles jusqu'au " + JOURS[fin.getDay()] + " " + fin.getDate() + " " + MOIS[fin.getMonth()] + (lu.h ? " à " + fin.getHours() + "h" + String(fin.getMinutes()).padStart(2, "0") : "");
       if (expire || !lienSur(smash)) { $("dispo").style.display = "none"; $("expire").style.display = "block"; $("date").textContent = expire ? "Lien de téléchargement expiré" : ""; }
