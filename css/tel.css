@@ -91,3 +91,8 @@
 .tel article p,.tel article li{text-wrap:pretty}
 .tel .merci-l{display:block}
 .tel .merci-p:first-child{margin-bottom:0!important}
+
+/* iPhone en économie d'énergie : la lecture auto est bloquée par l'iPhone. On cache le gros bouton play du showreel, l'image fixe reste et la vidéo démarre au premier toucher (03/12) */
+video[autoplay]::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
+video[autoplay]::-webkit-media-controls-overlay-play-button{display:none!important}
+video[autoplay]::-webkit-media-controls{display:none!important}
