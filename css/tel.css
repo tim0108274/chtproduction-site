@@ -105,3 +105,5 @@ video[autoplay]::-webkit-media-controls{display:none!important}
 
 /* À propos de l'accueil : texte justifié sur téléphone, demandé par Tim (03/12) */
 .tel #apropos p[style*="line-height: 1.75"]{text-align:justify;text-wrap:wrap!important}
+/* Qui suis-je et articles Conseils : texte justifié sur téléphone, sans couper les mots (choix de Tim, 03/12) */
+.tel p[style*="line-height: 1.85"],.tel article p{text-align:justify;text-wrap:wrap!important}
