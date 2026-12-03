@@ -163,8 +163,9 @@ footer a{text-decoration:none;font-weight:500;color:var(--navy)}
       const lignes = csv(t);
       const l = lignes.slice(1).find(x => (x[0] || "").trim() === code);
       if (!l) { erreur("Ce lien n'existe pas ou plus. Écrivez-moi à contact.chtproduction@gmail.com et je vous renvoie le bon lien."); return; }
-      const [ , prenoms, titre, contenu, smash, dateTxt, mot, services, photo, reco] = l.map(x => (x || "").trim());
-      $("titre").textContent = (prenoms ? prenoms + ", vos" : "Vos") + " fichiers sont prêts";
+      const [ , prenoms, titre, contenu, smash, dateTxt, mot, services, photo, reco, tu] = l.map(x => (x || "").trim());
+      const ton = /^(oui|tu|x)$/i.test(tu || "") ? "tes" : "vos";
+      $("titre").textContent = (prenoms ? prenoms + ", " + ton : ton.charAt(0).toUpperCase() + ton.slice(1)) + " fichiers sont prêts";
       document.title = (titre || "Vos fichiers") + " | CHT Production";
       if (photo && /^[\w-]+$/.test(photo)) $("hero").style.backgroundImage = "url('https://drive.google.com/thumbnail?id=" + photo + "&sz=w1600')";
       if (mot) $("mot").textContent = mot; else $("bloc-mot").style.display = "none";
