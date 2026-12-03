@@ -87,7 +87,9 @@
 /* contact : texte centré dans les cartes Appeler et Mail */
 .tel .ct-gauche > div:first-child > div,.tel .ct-direct-bloc a.cht-direct > span:last-child{flex:1 1 auto;display:flex;flex-direction:column;align-items:center!important;text-align:center!important}
 /* plus de mot seul en fin de ligne sur téléphone (26/11) */
-.tel h1,.tel h2,.tel h3,.tel p,.tel li{text-wrap:balance}
+.tel h1,.tel h2,.tel h3{text-wrap:balance}
+/* textes : remplir la ligne jusqu au bout sur telephone, sans mot seul sur la derniere ligne (03/12) */
+.tel p,.tel li{text-wrap:pretty}
 .tel article p,.tel article li{text-wrap:pretty}
 .tel .merci-l{display:block}
 .tel .merci-p:first-child{margin-bottom:0!important}
@@ -96,3 +98,10 @@
 video[autoplay]::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
 video[autoplay]::-webkit-media-controls-overlay-play-button{display:none!important}
 video[autoplay]::-webkit-media-controls{display:none!important}
+
+/* logos clients qui défilent : un peu plus grands sur téléphone (03/12) */
+.tel .cht-defile>div{height:72px!important}
+.tel .cht-defile img{height:66px!important}
+
+/* À propos de l'accueil : texte justifié sur téléphone, demandé par Tim (03/12) */
+.tel #apropos p[style*="line-height: 1.75"]{text-align:justify;text-wrap:wrap!important}
